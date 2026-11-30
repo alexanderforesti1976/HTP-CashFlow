@@ -154,5 +154,11 @@
   "tema": "CIG mensile 2027-2028",
   "nota": "Le ore di CIG si inseriscono per ogni mese da gennaio 2027 a dicembre 2028 (ore TOTALI del mese, tutti i lavoratori insieme; R315). Valori di partenza: 936 gen-set 2027, 464 ott-dic 2027, 0 nel 2028. Ott-dic 2026 resta un valore al mese.",
   "stato": "Applicato"
+ },
+ {
+  "data": "30/11",
+  "tema": "Fotovoltaico: novembre",
+  "nota": "Telemetria Zucchetti, novembre 2026 intero (screenshot 30/11 ore 22:35): totale 2,96 MWh in 30 giorni, media 98,78 kWh al giorno, minimo 25,3, massimo 218,9 (il 2). Atteso E.ON (PVGIS) per novembre 4.153 kWh: reale circa 71%; atteso del modello 4.508 kWh: circa 66%. Il report E.ON ha 105 moduli a azimut 4,8 (nord) contro 176 gradi (sud) del progetto EngUp: richiesta di correzione inviata a Gianoncelli il 26/11, risposta non ancora arrivata. Modello non modificato.",
+  "stato": "Informazione"
  }
 ]
