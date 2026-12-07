@@ -160,5 +160,11 @@
   "tema": "Fotovoltaico: novembre",
   "nota": "Telemetria Zucchetti, novembre 2026 intero (screenshot 30/11 ore 22:35): totale 2,96 MWh in 30 giorni, media 98,78 kWh al giorno, minimo 25,3, massimo 218,9 (il 2). Atteso E.ON (PVGIS) per novembre 4.153 kWh: reale circa 71%; atteso del modello 4.508 kWh: circa 66%. Il report E.ON ha 105 moduli a azimut 4,8 (nord) contro 176 gradi (sud) del progetto EngUp: richiesta di correzione inviata a Gianoncelli il 26/11, risposta non ancora arrivata. Modello non modificato.",
   "stato": "Informazione"
+ },
+ {
+  "data": "07/12",
+  "tema": "Fotovoltaico: immesso di ottobre (GSE)",
+  "nota": "Curva oraria GSE contratto RID1149344 (impianto IM_3047342), ottobre 2026: immessi 81,571 kWh in 9 giorni (20, 23, 25-31 ottobre; zero il 21, 22 e 24 = guasti). Il 90% tra le 14 e le 16 (45,9 kWh alle 14, 27,8 alle 15), cioe dopo la fine del turno delle 14. Produzione ottobre circa 1,5 MWh (da telemetria, stima): immesso circa 5%, autoconsumo circa 95%. La lettura a mano del 24/11 (A- 16,989 kWh) e INCOMPATIBILE con 81,6 kWh solo di ottobre: il contatore ha probabilmente una costante di moltiplicazione (almeno 5), da chiedere al distributore. Modello non modificato.",
+  "stato": "Informazione"
  }
 ]
