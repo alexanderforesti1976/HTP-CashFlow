@@ -63,6 +63,9 @@ App unica (`index.html`, GitHub Pages) con due tab: **Cash Flow** | **Contabilit
 ## NON ESISTE LA CIG NEL 2026 (regola di Alex, 10/12/2026, ripetuta piu' volte) — R323
 - **Nel 2026 NON c'e' stata ne' ci sara' nessuna CIG: la CIG parte a gennaio 2027.** Non scriverla mai tra le voci del 2026 (personale, ratei, liste di controllo, tabelle). Il parametro `cig_o_26q4` resta a 0 e non si cita. Nelle liste del 2026 si parla solo di personale, 13ª, TFR, ferie.
 
+## RICAVI 2027 PER MESE: REGOLA DI ALEX (10/12/2026) — R325
+- **Gli ordini noti sono il MINIMO del mese; ogni mese vale il maggiore tra gli ordini noti e la sua quota stagionale (peso del mese nel 2026) del campo `ricavi27_k` (2.000k); i mesi non vincolati dagli ordini si riscalano in proporzione cosi' il totale 2027 resta quello del campo.** NON si somma mai la quota sopra gli ordini (la vecchia regola dava gennaio 272k, picco irreale). Si riaggiorna da sola a ogni nuova stampa ordini (ordini e date di consegna): nessun intervento a mano. Codice: `motore.js`, `REV27SH`/`sc27`. 2028 invariato (solo stagionalita' 2026, senza ordini).
+
 ## REVISIONI (regola di Alex, 02/10/2026 sera)
 - **Ogni modifica a dati, parametri, formule o conclusioni già comunicate si registra in `docs/REVISIONI.md`** (numero progressivo R0xx, tipo PUBBLICATA/ANALISI/RITRATTATA/RIPRISTINO, prima → dopo, fonte, commit), nello stesso commit. Mai riscrivere o cancellare le righe precedenti. Leggere quel file all'inizio di ogni sessione e prima di ogni verifica richiesta da Alex.
 - **Un risultato si chiama "della pagina di Alex" SOLO se viene da un suo screenshot recente.** Un numero calcolato in headless va scritto "test headless" con i parametri usati (rev26/rev27, magazzino, CIG, otherFixedK...). Il 02/10 un test senza la CIG di Alex fu presentato come stato della pagina (R030).
