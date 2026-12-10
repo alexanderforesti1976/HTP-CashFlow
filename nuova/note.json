@@ -166,5 +166,11 @@
   "tema": "Fotovoltaico: immesso di ottobre (GSE)",
   "nota": "Curva oraria GSE contratto RID1149344 (impianto IM_3047342), ottobre 2026: immessi 81,571 kWh in 9 giorni (20, 23, 25-31 ottobre; zero il 21, 22 e 24 = guasti). Il 90% tra le 14 e le 16 (45,9 kWh alle 14, 27,8 alle 15), cioe dopo la fine del turno delle 14. Produzione ottobre circa 1,5 MWh (da telemetria, stima): immesso circa 5%, autoconsumo circa 95%. La lettura a mano del 24/11 (A- 16,989 kWh) e INCOMPATIBILE con 81,6 kWh solo di ottobre: il contatore ha probabilmente una costante di moltiplicazione (almeno 5), da chiedere al distributore. Modello non modificato. Aggiornamento 07/12: telemetria ottobre media 45,75 kWh/giorno su 31 giorni = circa 1.418 kWh prodotti (il 26/10 238,7 kWh). Immesso 81,571 kWh = 5,8%, autoconsumo circa 94,2%.",
   "stato": "Informazione"
+ },
+ {
+  "data": "10/12",
+  "tema": "Ricavi 2027 per mese",
+  "nota": "Gli ordini noti sono il minimo del mese; ogni mese vale il maggiore tra gli ordini e la sua quota stagionale (peso 2026) del campo ricavi 2027; gli altri mesi si riscalano e il totale resta quello del campo. Si aggiorna da solo a ogni stampa ordini (R325).",
+  "stato": "Applicato"
  }
 ]

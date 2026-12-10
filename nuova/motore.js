@@ -67,14 +67,19 @@
     var ord27 = {}; Object.keys(C.ordini_2027).forEach(function (k) { ord27[NOMI_MESI_ORD[k] || k] = C.ordini_2027[k]; });
     var sumOrd = 0; Object.keys(ord27).forEach(function (k) { sumOrd += ord27[k]; });
     var sumW = 0; for (var m1 = 1; m1 <= 12; m1++) sumW += W['2026-' + (m1 < 10 ? '0' : '') + m1];
-    var rev27 = P.ricavi27_k * 1000, REV = {};
+    var rev27 = P.ricavi27_k * 1000, REV = {}, REV27SH = {};
     YM.forEach(function (ym) {
       if (ym < '2027-01') {
         var nc = (C.non_confermato[mesiNC[ym]] || 0) * (1 - P.quota_non_confermato / 100);
         REV[ym] = (C.ricavi[ym] || 0) - nc;
       } else if (ym >= '2028-01') REV[ym] = P.ricavi28_k * 1000 * W['2026-' + ym.slice(5)] / sumW; // 2028 (R175): ricavi del campo, ripartiti sulla stagionalità del 2026, senza ordini noti
-      else REV[ym] = (ord27[ym] || 0) + Math.max(0, rev27 - sumOrd) * W['2026-' + ym.slice(5)] / sumW;
+      else { var sh = rev27 * W['2026-' + ym.slice(5)] / sumW, o = ord27[ym] || 0; REV[ym] = Math.max(o, sh); REV27SH[ym] = [o, sh]; } // R325: ordini noti = minimo del mese; sopra gli ordini il mese vale la sua quota stagionale del campo ricavi 2027
     });
+    // R325 (Alex 10/12): i mesi in cui gli ordini noti superano la quota restano agli ordini; gli altri mesi si riscalano in proporzione cosi' il totale 2027 resta quello del campo ricavi
+    var bind27 = 0, free27 = 0, M27 = Object.keys(REV27SH);
+    M27.forEach(function (k) { if (REV27SH[k][0] >= REV27SH[k][1]) bind27 += REV27SH[k][0]; else free27 += REV27SH[k][1]; });
+    var sc27 = free27 > 0 ? Math.max(0, (rev27 - bind27) / free27) : 1;
+    M27.forEach(function (k) { if (REV27SH[k][0] < REV27SH[k][1]) REV[k] = Math.max(REV27SH[k][0], REV27SH[k][1] * sc27); });
     var QS = function (ym) { return C.quota_iva_vendite[ym] !== undefined ? C.quota_iva_vendite[ym] : QD; };
     // Materie: consumo gen-giu = acquisti + rimanenze iniziali - giacenza al 30/06 (valore finale di Alex) = rapporto consumo/ricavi;
     // lug-dic e 2027: ACQUISTI in proporzione ai ricavi con quel rapporto; la giacenza finale (31/12) e un valore scelto da Alex:
