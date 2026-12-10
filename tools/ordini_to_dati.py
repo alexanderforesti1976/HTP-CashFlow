@@ -65,20 +65,21 @@ if DDTNOV:
         if any(t in n for t in TAX): e['imp'] += v
 D = json.load(open('nuova/dati.json', encoding='utf-8')); cf = D['cf']
 nuovo = {'ricavi': {}, 'non_conf': {}, 'quota_iva': {}, 'rec': {}, 'ord27': {}, 'rec27': {}}
-for ym in ('2026-11', '2026-12'):  # ottobre e' reale (R256): non si riscrive
+MESI26 = [ym for ym in ('2026-11', '2026-12') if ym >= stampa.strftime('%Y-%m')]  # R322: i mesi chiusi (ottobre R256; novembre dopo il 30/11) non si riscrivono: restano finche' non arriva il fatturato reale
+for ym in MESI26:
     e = M[ym]; nuovo['ricavi'][ym] = round(e['tot'], 2); nuovo['quota_iva'][ym] = round(e['imp'] / e['tot'], 4)
     nuovo['rec'][ym] = [round(x / e['tot'], 4) for x in e['v']]
 for ym in ('2027-01', '2027-02', '2027-03', '2027-04', '2027-05'):
     e = M[ym]; nuovo['ord27'][ym] = round(e['tot'], 2); nuovo['rec27'][ym] = [round(x, 2) for x in e['v']]
-nc = {'Novembre': round(M['2026-11']['nc'], 2), 'Dicembre': round(M['2026-12']['nc'], 2)}
+nc = {n: round(M[ym]['nc'], 2) for n, ym in (('Novembre', '2026-11'), ('Dicembre', '2026-12')) if ym in MESI26}
 print('stampa', stampa, '| escludi T.Erre annullate:', ESCL, '| bolle ottobre:', BOLLE, '| DDT novembre:', DDTNOV)
-for ym in ('2026-11', '2026-12'):
+for ym in MESI26:
     print(ym, 'ricavi', nuovo['ricavi'][ym], '(attuale', cf['ricavi'].get(ym), ') quota IVA', nuovo['quota_iva'][ym], '(', cf['quota_iva_vendite'].get(ym), ') rec', nuovo['rec'][ym], '(', cf['rec_matrix'].get(ym), ')')
 print('non confermato', nc, '(attuale', cf['non_confermato'], ')')
 for ym in nuovo['ord27']:
     print(ym, 'ordini', nuovo['ord27'][ym], '(attuale', cf['ordini_2027'].get(ym), ') per ritardo', nuovo['rec27'][ym], '(', cf['rec_ordini_2027'].get(ym), ')')
 if SCRIVI:
-    for ym in ('2026-11', '2026-12'):
+    for ym in MESI26:
         cf['ricavi'][ym] = nuovo['ricavi'][ym]; cf['quota_iva_vendite'][ym] = nuovo['quota_iva'][ym]; cf['rec_matrix'][ym] = nuovo['rec'][ym]
     cf['non_confermato'].update(nc)
     for ym in nuovo['ord27']:
