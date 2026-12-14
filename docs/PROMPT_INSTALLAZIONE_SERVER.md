@@ -17,6 +17,20 @@ Rispondi in italiano, breve e diretto, un passo alla volta.
 6. Da questo momento si lavora solo qui: quando Alex passa dati nuovi (ordini aperti, bilanci, fatture), applicare gli stessi passi di `CLAUDE.md` (`tools/ordini_to_dati.py`, `tools/aggiorna_nuova.py`, test, riga in `docs/REVISIONI.md`, commit nel repository locale). Copia di sicurezza periodica dell'intero repository fuori dal server.
 7. SOLO dopo che Alex ha provato la nuova app e ha detto di spegnere la vecchia, e solo con il suo OK esplicito per ciascun punto: (a) rendere privato o cancellare il repository su GitHub e disattivare GitHub Pages, (b) cancellare dal Firebase `htp-tools` i percorsi `htp_cashflow_nuova` e `htp_cashflow/nuova` (lo fa Alex dalla console). Sono azioni irreversibili: prima verificare di avere il bundle e una copia del repository.
 
+## Cosa serve installare sul server (verificato: il repository da solo gira con queste dipendenze)
+- `node` (versione 18 o superiore): motore di calcolo e test (`node tools/test_motore.js`).
+- `python3` con `poppler-utils` (comando `pdftotext`): lettura delle stampe e dei PDF (`tools/ordini_to_dati.py`, `tools/parse_pegaso.py`).
+- Solo per rigenerare `dati.json` da zero: modulo Python `openpyxl` e i mastrini xlsx (NON sono nel repository, li ha Alex). Per gli aggiornamenti normali non servono: si parte dal `dati.json` gia' nel repository.
+- Solo per i PDF per Luca (`tools/doc_luca.py`, `tools/ce_civilistico.py`): `playwright` con Chromium.
+
+## Stato dei parametri da importare nel nuovo salvataggio
+Firebase (14/12/2026) contiene un solo parametro modificato da Alex: `cig_m_2027_01 = 0` (CIG di gennaio 2027 a zero, salvato l'11/12 alle 18:06). Tutti gli altri parametri sono ai valori di partenza. Il file `stato_parametri_online_14-12-2026.json` consegnato insieme al bundle contiene la copia da importare come primo salvataggio.
+
+## Cosa NON e' nel repository (chiederlo ad Alex quando serve)
+- Mastrini xlsx, bilanci, fatture, stampe ordini, scadenziari, bollette: restano file di Alex (cartella Google Drive HTP-Dati o allegati), mai nel repository.
+- Il documento `docs/DATI_RICEVUTI.md` elenca i documenti gia' ricevuti e verificati.
+- Posta e Drive: nella nuova sessione vanno collegati i connettori di Gmail e Google Drive se servono.
+
 ## Regole del progetto (sintesi, il testo completo e' in CLAUDE.md)
 - Non cambiare formule, percentuali o parametri di calcolo senza l'ok esplicito di Alex ("applica"); "guarda/leggi/cerca" = solo leggere.
 - Mai nomi di dipendenti o dati personali nei file dell'app; mai password nel repository.
