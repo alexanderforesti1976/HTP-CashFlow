@@ -17,10 +17,9 @@ Rispondi in italiano, breve e diretto, un passo alla volta.
 6. Da questo momento si lavora solo qui: quando Alex passa dati nuovi (ordini aperti, bilanci, fatture), applicare gli stessi passi di `CLAUDE.md` (`tools/ordini_to_dati.py`, `tools/aggiorna_nuova.py`, test, riga in `docs/REVISIONI.md`, commit nel repository locale). Copia di sicurezza periodica dell'intero repository fuori dal server.
 7. SOLO dopo che Alex ha provato la nuova app e ha detto di spegnere la vecchia, e solo con il suo OK esplicito per ciascun punto: (a) rendere privato o cancellare il repository su GitHub e disattivare GitHub Pages, (b) cancellare dal Firebase `htp-tools` i percorsi `htp_cashflow_nuova` e `htp_cashflow/nuova` (lo fa Alex dalla console). Sono azioni irreversibili: prima verificare di avere il bundle e una copia del repository.
 
-## ATTENZIONE: c'e' un SECONDO progetto, il Financial Hub (repository `alexanderforesti1976/htp-hub`, pagina `index.html`, titolo "HTP - Financial Hub")
-- E' la pagina di ingresso che Alex apre dai preferiti: ha la scheda "Cash Flow & Contabilita' Industriale" che porta all'app e mostra "Ultima modifica" e "Aggiornato al" leggendo `nuova/aggiornamento.json` dell'app.
-- Dipende da risorse ONLINE da eliminare: link all'app su GitHub Pages (`https://alexanderforesti1976.github.io/HTP-CashFlow`), lettura di `.../nuova/aggiornamento.json`, libreria Firebase da `gstatic.com` (`firebase-app-compat.js`, `firebase-database-compat.js`), database Firebase, font da `fonts.googleapis.com` (Inter, DM Serif Display).
-- Da fare: portarlo sul server insieme all'app (stesso web server), puntare il link e la lettura di `aggiornamento.json` all'indirizzo interno, togliere Firebase (la data letta dal file basta, come da commit del 02/11/2026) e rendere locali i font (o usare quelli di sistema). Ti viene dato come file `htp-hub.bundle` (30 commit).
+## Il Financial Hub (repository `htp-hub`) NON va installato
+- E' solo la pagina d'ingresso con la scheda "Cash Flow & Contabilita' Industriale" che rimanda all'app. L'app nuova (`nuova/`) contiene gia' tutto: cassa (finanziario), economico, indici e voci. Alex (14/12/2026): "nel nuovo abbiamo economico e finanziario con tutto".
+- Il Hub dipende da risorse online (Firebase, font Google, link a GitHub Pages): non portarlo sul server. Il file `htp-hub.bundle` resta nel pacchetto solo come archivio; se Alex lo vorra' in futuro, si potra' rifare una pagina d'ingresso interna.
 
 ## Cosa serve installare sul server (verificato: il repository da solo gira con queste dipendenze)
 - `node` (versione 18 o superiore): motore di calcolo e test (`node tools/test_motore.js`).
